@@ -1,122 +1,18 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
-
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
-}
-
-export default App
+import {useState,useEffect,useContext,useMemo,useCallback,useTransition,Suspense,lazy} from 'react';
+import {HashRouter,Routes,Route,NavLink,Link} from 'react-router-dom';
+import {ThemeProvider,ThemeContext} from './context/Theme';
+import Badge from './components/Badge';import Modal from './components/Modal';import withLogger from './hoc/withLogger';import styles from './components/Header.module.css';
+const Guestbook=lazy(()=>import('./components/Guestbook'));
+const projects=[{id:1,title:'Y2K React Portfolio',status:'Ongoing',tech:'React, Sass',description:'My interactive personal profile midterm.'},{id:2,title:'Previous school project (placeholder)',status:'Placeholder',tech:'Add technologies',description:'Replace with your real project.'}];
+const photos=[{id:1,title:'Profile photo',icon:'🎀'},{id:2,title:'Campus memories',icon:'📸'},{id:3,title:'Favorite hobby',icon:'💿'}];
+function ProjectCard({title,status,tech,onSelect}){let label;if(status==='Ongoing')label='In progress';else label=status;return <article style={{borderColor:status==='Ongoing'?'#ed459d':'#b794f6'}}><h2>{title}</h2><p>{tech}</p><Badge>{label}</Badge><button onClick={onSelect}>View mission</button></article>}
+const LoggedCard=withLogger(ProjectCard);
+function Missions(){const [filter,setFilter]=useState('All');const [selected,setSelected]=useState(null);const [pending,startTransition]=useTransition();const filtered=useMemo(()=>projects.filter(p=>filter==='All'||p.status===filter),[filter]);const close=useCallback(()=>setSelected(null),[]);return <section><h1>Mission Log 💿</h1>{['All','Ongoing','Placeholder'].map(f=><button key={f} aria-pressed={filter===f} onClick={()=>startTransition(()=>setFilter(f))}>{f}</button>)}{pending&&<p>Filtering…</p>}<div className="grid">{filtered.map(p=><LoggedCard key={p.id} {...p} onSelect={()=>setSelected(p)}/>)}</div>{selected&&<Modal title={selected.title} onClose={close}><p>{selected.description}</p></Modal>}</section>}
+function Gallery(){const [selected,setSelected]=useState(null);return <section><h1>Digital Scrapbook 📸</h1><p>Photo placeholders — add your own pictures later.</p><div className="grid">{photos.map(p=><button className="polaroid" key={p.id} onClick={()=>setSelected(p)}><span>{p.icon}</span>{p.title}</button>)}</div>{selected&&<Modal title={selected.title} onClose={()=>setSelected(null)}><div className="photo">{selected.icon}</div><p>Photo placeholder</p></Modal>}</section>}
+function Closet(){const [top,setTop]=useState('#ff56a7');const [skirt,setSkirt]=useState('#a57de4');const [accessory,setAccessory]=useState('bow');return <section><h1>Virtual Closet 👗</h1><div className="closet"><svg viewBox="0 0 220 330" role="img" aria-label="Original dress-up doll with selected outfit"><ellipse cx="110" cy="75" rx="57" ry="65" fill="#58313e"/><path d="M55 80V190H165V80" fill="#58313e"/><ellipse cx="110" cy="78" rx="42" ry="49" fill="#eab58e"/><path d="M69 62Q85 10 150 59Q111 55 95 38Q88 59 69 62" fill="#58313e"/><ellipse cx="94" cy="80" rx="5" ry="8" fill="#38222e"/><ellipse cx="126" cy="80" rx="5" ry="8" fill="#38222e"/><path d="M100 102Q110 110 120 102" stroke="#bc426e" strokeWidth="4" fill="none"/><path d="M99 120V137H121V120M82 145L55 205M138 145L165 205M94 228L88 300M126 228L132 300" stroke="#eab58e" strokeWidth="15" strokeLinecap="round"/><path d="M80 135L100 130Q110 145 120 130L140 135L133 190H87Z" fill={top}/><path d="M87 187H133L155 240H65Z" fill={skirt}/><path d="M80 290H98V310H65Q65 298 80 290M122 290H140Q155 298 155 310H122Z" fill="#34233e"/>{accessory==='bow'?<path d="M110 32L80 15V49L110 32L140 15V49Z" fill="#ff379c"/>:<text x="110" y="43" textAnchor="middle" fontSize="35">★</text>}</svg><div><label>Top color<input type="color" value={top} onChange={e=>setTop(e.target.value)}/></label><label>Skirt color<input type="color" value={skirt} onChange={e=>setSkirt(e.target.value)}/></label><label>Accessory<select value={accessory} onChange={e=>setAccessory(e.target.value)}><option value="bow">Bow</option><option value="star">Star</option></select></label><button onClick={()=>{setTop('#ff56a7');setSkirt('#a57de4');setAccessory('bow');}}>Reset look</button></div></div></section>}
+function Home(){return <section className="hero"><Badge>PLAYER 01 ONLINE</Badge><div className="sparkle">✧ ♡ ✧</div><h1>Welcome to Shen’s World!</h1><p>Sheena Clarisse D. Solas · BSIT · 2nd Year · IT252</p><Link className="gamebutton" to="/about">Start game ♡</Link><p>Explore my little corner of the internet.</p></section>}
+function About(){return <section><h1>Meet the main character 🎀</h1><div className="grid"><article><div className="photo">♡</div><h2>Sheena Clarisse D. Solas</h2><p>Nickname: Shen</p><p>Asia Pacific College · BSIT · 2nd Year · IT252</p></article><article><h2>Character stats</h2><p>Bio: Add your introduction here.</p><p>Skills: Add your actual skills here.</p><p>Hobbies: Add your interests here.</p><p>Education: Add your educational background here.</p></article></div></section>}
+function Credits(){return <section><h1>Game Credits ✧</h1><p>Original interface and SVG doll inspired by early 2000s fashion games. No official game assets used.</p><p>AI assistance: ChatGPT — add your shared conversation URL before submission.</p><p><a href="https://react.dev/">React documentation</a> · <a href="https://vite.dev/">Vite</a> · <a href="https://sass-lang.com/">Sass</a> · <a href="https://reactrouter.com/">React Router</a></p><p>Course reference: Week 5 Day 02 React Website project, APC Class Notebook.</p></section>}
+const links=[['/','Home'],['/about','Meet Shen'],['/missions','Missions'],['/gallery','Scrapbook'],['/closet','Closet'],['/guestbook','Love Letters'],['/credits','Credits']];
+function World(){const {state,dispatch}=useContext(ThemeContext);useEffect(()=>{document.title='Sheena Solas | Portfolio';},[]);return <div className={state.dark?'world dark':'world'}><header><div className="topline">✦ SHEN.EXE • PERSONAL PORTFOLIO <button onClick={()=>dispatch({type:'toggle'})}>{state.dark?'☀ Barbie mode':'☾ Bratz mode'}</button></div><div className={styles.brand}>Shen’s World ♡</div><nav aria-label="Main navigation" className={styles.nav}>{links.map(([path,label])=><NavLink key={path} to={path} end={path==='/'}>{label}</NavLink>)}</nav></header><main><div className="windowbar">♡ SHEN'S WORLD <span>— □ ✕</span></div><Suspense fallback={<p>Loading your fabulous world…</p>}><Routes><Route path="/" element={<Home/>}/><Route path="/about" element={<About/>}/><Route path="/missions" element={<Missions/>}/><Route path="/gallery" element={<Gallery/>}/><Route path="/closet" element={<Closet/>}/><Route path="/guestbook" element={<Guestbook/>}/><Route path="/credits" element={<Credits/>}/><Route path="*" element={<Home/>}/></Routes></Suspense></main><footer>★ PLAYER 01 • SHEENA SOLAS • 2026 ★</footer></div>}
+export default function App(){return <ThemeProvider><HashRouter><World/></HashRouter></ThemeProvider>}
