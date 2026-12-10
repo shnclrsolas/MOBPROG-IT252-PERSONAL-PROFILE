@@ -514,10 +514,10 @@ function About() {
     <section>
       <h1>About Me ✩</h1>
 
-      <div className="grid">
+      <div className="about-page">
 
         <article>
-          <div className="profile-frame">
+          <div className="grid about-grid">
             <img
               src={`${import.meta.env.BASE_URL}icons/shen.jpg`}
               alt="Sheena Solas"
