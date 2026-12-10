@@ -511,13 +511,13 @@ function Experience() {
 // ABOUT ME PAGE
 function About() {
   return (
-    <section>
+    <section className="about-page">
       <h1>About Me ✩</h1>
 
-      <div className="about-page">
+      <div className="grid about-grid">
 
         <article>
-          <div className="grid about-grid">
+          <div className="profile-frame">
             <img
               src={`${import.meta.env.BASE_URL}icons/shen.jpg`}
               alt="Sheena Solas"
