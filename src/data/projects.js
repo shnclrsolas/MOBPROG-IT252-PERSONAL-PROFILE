@@ -3,11 +3,11 @@ export const projects = [
     id: 1,
     title: "Shen's Personal Portfolio",
     category: 'Web Development',
-    status: 'Ongoing',
-    tech: 'React, JavaScript, Sass',
+    status: 'Completed',
+    tech: 'React, Vite, Tailwind CSS, JavaScript, Sass',
     image: 'portfolio.png',
     description: 'An interactive Y2K-inspired personal portfolio featuring a digital scrapbook, mini game, theme switching, and creative animations.',
-    website: '',
+    website: 'https://shnclrsolas.github.io/MOBPROG-IT252-PERSONAL-PROFILE/',
     github: 'https://github.com/shnclrsolas/MOBPROG-IT252-PERSONAL-PROFILE'
   },
   {

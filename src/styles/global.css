@@ -1039,3 +1039,59 @@ h1, h2, h3 {
     font-size: 0.8rem;
   }
 }
+
+/* GITHUB REPOSITORIES */
+
+.github-section {
+  margin-top: 35px;
+  border: 2px dashed #ed8ec5;
+  border-radius: 12px;
+}
+
+.github-section h2 {
+  color: var(--accent);
+  margin-top: 0;
+}
+
+.github-repo-card {
+  min-width: 0;
+  background: #fff8fc;
+  border: 2px solid #ed8ec5;
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 #ed8ec540;
+  transition: transform 0.2s ease;
+}
+
+.github-repo-card:hover {
+  transform: translateY(-4px);
+}
+
+.github-repo-card h3 {
+  color: var(--accent);
+  margin: 0;
+}
+
+.repo-tag {
+  display: inline-block;
+  background: #fce0ef;
+  color: #a92b76;
+  border: 1px solid #ed8ec5;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+}
+
+.dark .github-section {
+  border-color: #a66cb9;
+}
+
+.dark .github-repo-card {
+  background: #44234f;
+  border-color: #a66cb9;
+}
+
+.dark .repo-tag {
+  background: #2d193b;
+  color: #f8c7e9;
+  border-color: #a66cb9;
+}

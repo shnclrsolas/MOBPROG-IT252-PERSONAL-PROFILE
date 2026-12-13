@@ -3,6 +3,7 @@ import { projects } from '../data/projects';
 import ProjectCard from './ProjectCard';
 import Modal from './Modal';
 import withLogger from '../hoc/withLogger';
+import GithubRepos from './GithubRepos';
 
 const LoggedCard = withLogger(ProjectCard);
 
@@ -165,7 +166,7 @@ export default function Projects() {
         </Modal>
 
       )}
-
+       <GithubRepos />
     </section>
   );
 }
