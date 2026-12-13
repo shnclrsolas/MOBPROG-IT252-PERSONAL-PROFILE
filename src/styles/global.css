@@ -1007,3 +1007,35 @@ h1, h2, h3 {
     white-space: normal;
   }
 }
+
+/* HERO INTRODUCTION */
+
+.hero-intro {
+  max-width: 650px;
+  margin: 10px auto;
+}
+
+.hero-intro h2 {
+  color: var(--accent);
+  margin: 5px 0;
+}
+
+.hero-role {
+  font-size: 0.95rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.hero-intro p {
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .hero-intro h2 {
+    font-size: 1.3rem;
+  }
+
+  .hero-role {
+    font-size: 0.8rem;
+  }
+}
